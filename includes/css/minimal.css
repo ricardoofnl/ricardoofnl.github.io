@@ -1,0 +1,749 @@
+/*
+ * webpsexploit — minimal monochrome UI layer
+ * Black background, flat surfaces, light-gray/white accents.
+ * Deliberately no glass, blur, gradients, or decorative animation:
+ * a lighter page uses less browser memory on the PS4.
+ */
+
+:root {
+    --wk-bg: #000000;
+    --wk-panel: #0a0a0a;
+    --wk-panel-2: #111111;
+    --wk-line: #262626;
+    --wk-line-strong: #3a3a3a;
+    --wk-text: #f5f5f5;
+    --wk-muted: #a3a3a3;
+    --wk-faint: #737373;
+    --wk-accent: #e5e5e5;
+    --wk-accent-strong: #ffffff;
+    --wk-good: #d4d4d4;
+    --wk-warn: #d4d4d4;
+    --wk-bad: #f5f5f5;
+    --wk-radius: 10px;
+    --wk-radius-sm: 8px;
+}
+
+html,
+body {
+    background-color: var(--wk-bg) !important;
+}
+
+body {
+    color: var(--wk-text);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0;
+    background-color: var(--wk-bg) !important;
+    background-image: none !important;
+}
+
+.mainContainer {
+    background: transparent !important;
+}
+
+#initial-screen,
+#exploit-main-screen {
+    background: transparent !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Surfaces                                                            */
+/* ------------------------------------------------------------------ */
+
+.bg-gray-900 {
+    background-color: transparent !important;
+}
+
+.bg-gray-800 {
+    background: var(--wk-panel) !important;
+    background-color: var(--wk-panel) !important;
+    border: 1px solid var(--wk-line) !important;
+    border-radius: var(--wk-radius) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.bg-gray-700,
+.bg-gray-700\/60 {
+    background: var(--wk-panel-2) !important;
+    border-color: var(--wk-line) !important;
+    box-shadow: none !important;
+}
+
+.bg-gray-700:hover,
+.bg-gray-700\/60:hover {
+    background: #171717 !important;
+    border-color: var(--wk-line-strong) !important;
+}
+
+.bg-black\/50 {
+    background: #050505 !important;
+}
+
+.border-white\/20 {
+    border-color: var(--wk-line) !important;
+}
+
+#choosejb-initial,
+#exploit-status-panel,
+#payloadsSection,
+#settings-popup,
+#about-popup,
+#theme-popup,
+#choose-fanThreshold {
+    position: relative;
+    border-radius: var(--wk-radius) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero / initial screen                                               */
+/* ------------------------------------------------------------------ */
+
+.wk-hero-copy {
+    text-align: center;
+    margin: 0 auto 20px;
+    max-width: 640px;
+}
+
+.wk-eyebrow {
+    margin: 0 0 10px;
+    color: var(--wk-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+}
+
+.wk-brand {
+    margin: 0;
+    color: var(--wk-accent-strong);
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1;
+}
+
+.wk-tagline {
+    margin: 12px auto 0;
+    max-width: 430px;
+    color: var(--wk-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+#pslogo {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+#ps-logo-container {
+    width: 164px;
+    height: 164px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: var(--wk-panel) !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+    transition: border-color 140ms ease, background-color 140ms ease !important;
+    overflow: hidden;
+}
+
+#ps-logo-container:hover {
+    background: #141414 !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+#ps-logo {
+    width: 78px !important;
+    height: 78px !important;
+    fill: var(--wk-accent-strong) !important;
+    filter: none !important;
+}
+
+.wk-start-label {
+    display: block;
+    margin-top: 10px;
+    color: var(--wk-muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+#click-to-start-text {
+    margin-top: 16px !important;
+    color: var(--wk-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.45;
+}
+
+.compatibilityMessage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.compatibilityMessage #PS4FW,
+.compatibilityMessage #exploitChainLabel {
+    margin: 0 !important;
+    padding: 5px 10px;
+    border: 1px solid var(--wk-line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--wk-muted) !important;
+    font-size: 11px !important;
+    line-height: 1.2;
+}
+
+.wk-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 18px;
+    margin: 24px auto 0;
+    color: var(--wk-faint);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.wk-steps b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    margin-right: 6px;
+    border: 1px solid var(--wk-line-strong);
+    border-radius: 4px;
+    color: var(--wk-accent);
+    font-size: 9px;
+}
+
+#choosejb-initial {
+    margin-top: 24px;
+    padding: 18px 20px !important;
+    max-width: 440px;
+}
+
+#choosejb-initial h3 {
+    margin-bottom: 12px !important;
+    color: var(--wk-muted);
+    font-size: 10px !important;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+#choosejb-initial label {
+    border-radius: var(--wk-radius-sm) !important;
+    border-width: 1px !important;
+    border-color: var(--wk-line) !important;
+    background: transparent !important;
+}
+
+#choosejb-initial label:hover {
+    border-color: var(--wk-line-strong) !important;
+    background: #111111 !important;
+}
+
+input[type="radio"] {
+    accent-color: var(--wk-accent) !important;
+    background: transparent !important;
+    border-color: var(--wk-line-strong) !important;
+}
+
+input[type="radio"]:checked {
+    background: var(--wk-accent) !important;
+    border-color: var(--wk-accent) !important;
+}
+
+#choosejb-initial input[type="radio"],
+#henSelection input[type="radio"],
+#settings-popup input[type="radio"],
+#theme-popup input[type="radio"] {
+    accent-color: var(--wk-accent) !important;
+}
+
+.wk-hint {
+    margin: 14px auto 0;
+    max-width: 560px;
+    padding: 10px 12px;
+    border: 1px solid var(--wk-line-strong);
+    border-radius: var(--wk-radius-sm);
+    background: var(--wk-panel);
+    color: var(--wk-muted);
+    font-size: 11.5px;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.wk-hint strong {
+    color: var(--wk-accent-strong);
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+
+button {
+    border-radius: var(--wk-radius-sm);
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--wk-accent);
+    outline-offset: 2px;
+}
+
+.settings-btn,
+.about-btn,
+.theme-btn,
+#updateCache,
+#close-settings,
+#scanPayLoader,
+#shutdownServerBtn,
+#stopAutoJb,
+#autoJbTempStop {
+    border: 1px solid var(--wk-line) !important;
+    background: transparent !important;
+    color: var(--wk-text) !important;
+    box-shadow: none !important;
+}
+
+.settings-btn:hover,
+.about-btn:hover,
+.theme-btn:hover,
+#updateCache:hover,
+#close-settings:hover,
+#scanPayLoader:hover {
+    background: #171717 !important;
+    border-color: var(--wk-line-strong) !important;
+}
+
+#updateCache {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+
+.bg-blue-600,
+#exploitRun {
+    background: var(--wk-accent-strong) !important;
+    border: 1px solid var(--wk-accent-strong) !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+}
+
+.bg-blue-600:hover,
+#exploitRun:hover {
+    background: var(--wk-accent) !important;
+    border-color: var(--wk-accent) !important;
+    color: #000000 !important;
+}
+
+.bg-blue-600 svg,
+#exploitRun svg {
+    fill: #000000 !important;
+    color: #000000 !important;
+}
+
+.bg-red-600,
+.bg-red-700 {
+    background: transparent !important;
+    border: 1px solid var(--wk-line-strong) !important;
+    color: var(--wk-text) !important;
+}
+
+.bg-red-600:hover,
+.bg-red-700:hover {
+    background: #171717 !important;
+}
+
+.bg-yellow-600,
+.bg-yellow-700 {
+    background: transparent !important;
+    border: 1px solid var(--wk-line-strong) !important;
+    color: var(--wk-text) !important;
+}
+
+#exploitRun {
+    width: 48px;
+    height: 48px;
+    border-radius: 50% !important;
+}
+
+#exploitRun svg {
+    width: 20px;
+    height: 20px;
+}
+
+#autoJbTempStop {
+    font-size: 11px;
+    padding: 9px 12px !important;
+}
+
+#scrollDown {
+    color: var(--wk-faint) !important;
+    transition: color 120ms ease;
+}
+
+#scrollDown:hover {
+    color: var(--wk-accent) !important;
+    transform: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Exploit + payload screen                                            */
+/* ------------------------------------------------------------------ */
+
+#exploitContainer {
+    gap: 14px !important;
+}
+
+#exploit-status-panel,
+#payloadsSection {
+    padding: 20px !important;
+}
+
+#state,
+#payloads-section-title {
+    color: var(--wk-text);
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0;
+}
+
+#state::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    margin-bottom: 2px;
+    border-radius: 50%;
+    background: var(--wk-accent);
+    vertical-align: middle;
+}
+
+#successRate {
+    padding: 5px 9px;
+    border: 1px solid var(--wk-line) !important;
+    border-radius: 5px !important;
+    background: transparent !important;
+    color: var(--wk-muted) !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+}
+
+#successRate:hover {
+    color: var(--wk-text) !important;
+    border-color: var(--wk-line-strong) !important;
+}
+
+#DebugConsole {
+    background: #050505 !important;
+    border: 1px solid var(--wk-line) !important;
+    border-radius: var(--wk-radius-sm) !important;
+    box-shadow: none !important;
+}
+
+#console {
+    color: #d4d4d4;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+#henSelection label {
+    border-radius: var(--wk-radius-sm) !important;
+    border-width: 1px !important;
+    border-color: var(--wk-line) !important;
+    background: transparent !important;
+    padding: 6px 10px !important;
+}
+
+#henSelection label:hover {
+    border-color: var(--wk-line-strong) !important;
+    background: #111111 !important;
+}
+
+#henSelection input[type="radio"] {
+    accent-color: var(--wk-accent);
+}
+
+#default-tab {
+    gap: 0;
+}
+
+#default-tab button {
+    border-bottom-width: 1px !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+    color: var(--wk-muted) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    padding: 11px 8px !important;
+}
+
+#default-tab button:hover {
+    color: var(--wk-text) !important;
+    background: #0f0f0f !important;
+    border-bottom-color: var(--wk-line-strong) !important;
+}
+
+#default-tab button[aria-selected="true"] {
+    color: var(--wk-accent-strong) !important;
+    background: #111111 !important;
+    border-bottom: 2px solid var(--wk-accent-strong) !important;
+    box-shadow: inset 0 -2px 0 var(--wk-accent-strong) !important;
+    font-weight: 650 !important;
+}
+
+#default-tab button[aria-selected="true"]::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 7px;
+    margin-bottom: 2px;
+    border-radius: 50%;
+    background: var(--wk-accent-strong);
+    vertical-align: middle;
+}
+
+.tabs {
+    border-color: var(--wk-line) !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+.payload-card {
+    transition: transform 140ms ease, opacity 140ms ease !important;
+}
+
+.payload-card:hover {
+    transform: translateY(-2px) !important;
+}
+
+.payload-card .bg-gray-800 {
+    border-radius: var(--wk-radius-sm) !important;
+    padding: 16px !important;
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+.payload-card:hover .bg-gray-800 {
+    background: #111111 !important;
+    border-color: var(--wk-accent) !important;
+}
+
+.payload-card h3 {
+    letter-spacing: 0;
+}
+
+.payload-card .text-cyan-300 {
+    color: var(--wk-muted) !important;
+    opacity: 1;
+}
+
+.text-yellow-200,
+.text-yellow-200\/80 {
+    color: var(--wk-muted) !important;
+}
+
+/* Monochrome category labels */
+.category-tools,
+.category-advanced,
+.category-linux,
+.category-homebrew {
+    background: transparent !important;
+    color: var(--wk-muted) !important;
+    border: 1px solid var(--wk-line-strong) !important;
+}
+
+/* Status colors stay readable, but muted. */
+#PS4FW[style*="green"] {
+    color: var(--wk-accent-strong) !important;
+    border-color: var(--wk-line-strong) !important;
+    background: transparent !important;
+}
+
+#PS4FW[style*="orange"] {
+    color: var(--wk-accent) !important;
+    border-color: var(--wk-line-strong) !important;
+    background: transparent !important;
+}
+
+#PS4FW[style*="red"] {
+    color: var(--wk-muted) !important;
+    border-color: var(--wk-line) !important;
+    background: transparent !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Popups                                                              */
+/* ------------------------------------------------------------------ */
+
+#settings-popup-overlay,
+#about-popup-overlay,
+#theme-popup-overlay,
+#choose-fanThreshold-overlay {
+    background: rgba(0, 0, 0, 0.82) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+#settings-popup,
+#about-popup,
+#theme-popup,
+#choose-fanThreshold {
+    background: var(--wk-panel) !important;
+    border: 1px solid var(--wk-line-strong) !important;
+    box-shadow: none !important;
+}
+
+#settings-popup h2,
+#theme-popup h2,
+#about-popup h2 {
+    letter-spacing: -0.02em;
+}
+
+#settings-popup h3,
+#theme-popup h3,
+#about-popup h3 {
+    color: var(--wk-muted);
+    font-size: 10px !important;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#settings-popup label,
+#theme-popup label,
+#about-popup label {
+    border-radius: 5px;
+    padding: 3px 4px;
+}
+
+#settings-popup label:hover,
+#theme-popup label:hover {
+    background: #111111;
+}
+
+#settings-popup input[type="radio"],
+#settings-popup input[type="checkbox"],
+#theme-popup input[type="radio"] {
+    accent-color: var(--wk-accent);
+}
+
+#autoJbTimer button {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 4px 8px !important;
+    border-radius: 5px !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbars                                                          */
+/* ------------------------------------------------------------------ */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a2a2a !important;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #404040 !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reliability mode: freeze non-essential rendering during an attempt.  */
+/* ------------------------------------------------------------------ */
+
+body.jb-running *,
+body.jb-running *::before,
+body.jb-running *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive + motion preferences                                     */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+    #initial-screen > header {
+        left: 12px;
+        right: 12px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    #initial-screen > header > div {
+        display: flex;
+        gap: 8px;
+    }
+
+    #updateCache {
+        margin-left: auto;
+    }
+
+    .wk-brand {
+        font-size: 2rem;
+    }
+
+    #ps-logo-container {
+        width: 144px;
+        height: 144px;
+        border-radius: 50% !important;
+    }
+
+    #ps-logo {
+        width: 68px !important;
+        height: 68px !important;
+    }
+
+    .wk-steps {
+        display: none;
+    }
+
+    #choosejb-initial {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
